@@ -31,7 +31,9 @@ function load_env_file(string $path): void
         }
 
         $_ENV[$key] = $value;
-        putenv($key . '=' . $value);
+        if (function_exists('putenv')) {
+            putenv($key . '=' . $value);
+        }
     }
 }
 
@@ -263,4 +265,3 @@ function clean_text(string $value, string $label, int $maxLength): string
 
     return $value;
 }
-
